@@ -1,0 +1,64 @@
+:root {
+  /* Core Palette — Maritime Navy & Precision Slate */
+  --color-navy-950: #061526;
+  --color-navy-900: #0a2540;
+  --color-navy-800: #113457;
+  --color-ocean-600: #0284c7;
+  --color-ocean-700: #0369a1;
+
+  /* Surfaces (60% neutral canvas, 30% structural surfaces) */
+  --surface-canvas: #f8fafc;
+  --surface-card: #ffffff;
+  --surface-subtle: #f1f5f9;
+  --surface-border: #e2e8f0;
+  --surface-border-strong: #cbd5e1;
+
+  /* Typography */
+  --text-primary: #0f172a;
+  --text-secondary: #475569;
+  --text-muted: #64748b;
+
+  /* Semantic Status Colors */
+  --status-success-fg: #15803d;
+  --status-success-bg: #f0fdf4;
+  --status-warning-fg: #b45309;
+  --status-warning-bg: #fffbeb;
+  --status-danger-fg: #b91c1c;
+  --status-danger-bg: #fef2f2;
+  --status-info-fg: #0369a1;
+  --status-info-bg: #f0f9ff;
+
+  /* Layout & Radius Tokens */
+  --sidebar-width: 256px;
+  --sidebar-collapsed-width: 72px;
+  --topbar-height: 60px;
+  --radius-sm: 4px;
+  --radius-md: 6px;
+  --radius-lg: 8px;
+
+  /* Typography Families */
+  --font-display: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+  --font-body: 'DM Sans', system-ui, -apple-system, sans-serif;
+  --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, monospace;
+}
+
+.dark {
+  --surface-canvas: #0b1120;
+  --surface-card: #111827;
+  --surface-subtle: #1e293b;
+  --surface-border: #1e293b;
+  --surface-border-strong: #334155;
+
+  --text-primary: #f1f5f9;
+  --text-secondary: #cbd5e1;
+  --text-muted: #94a3b8;
+
+  --status-success-fg: #4ade80;
+  --status-success-bg: rgba(22, 163, 74, 0.14);
+  --status-warning-fg: #fbbf24;
+  --status-warning-bg: rgba(217, 119, 6, 0.14);
+  --status-danger-fg: #f87171;
+  --status-danger-bg: rgba(220, 38, 38, 0.14);
+  --status-info-fg: #38bdf8;
+  --status-info-bg: rgba(2, 132, 199, 0.14);
+}

@@ -1,0 +1,6 @@
+{
+  "name": "Meridian GLMS",
+  "description": "Enterprise Global Logistics Management System for international freight, cargo, container, warehouse, fleet, tracking, and supply chain operations.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

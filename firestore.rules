@@ -1,0 +1,104 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    function isSignedIn() {
+      return request.auth != null;
+    }
+
+    function userRole() {
+      return get(/databases/$(database)/documents/users/$(request.auth.uid)).data.role;
+    }
+
+    function isAnyRole(roles) {
+      return isSignedIn() && userRole() in roles;
+    }
+
+    function isStaff() {
+      return isAnyRole([
+        'super_admin',
+        'admin',
+        'operations_manager',
+        'logistics_officer',
+        'warehouse_manager',
+        'fleet_manager',
+        'finance_officer',
+        'customer_support'
+      ]);
+    }
+
+    function isCustomerOwner(customerId) {
+      return isSignedIn() &&
+        userRole() == 'customer' &&
+        get(/databases/$(database)/documents/users/$(request.auth.uid)).data.customerId == customerId;
+    }
+
+    // Users & RBAC profiles
+    match /users/{userId} {
+      allow read: if isSignedIn() && (request.auth.uid == userId || isAnyRole(['super_admin', 'admin']));
+      allow create, update, delete: if isAnyRole(['super_admin', 'admin']);
+    }
+
+    // Shipments
+    match /shipments/{shipmentId} {
+      allow read: if isStaff() || isCustomerOwner(resource.data.customerId) || isAnyRole(['viewer']);
+      allow create: if isAnyRole(['super_admin', 'admin', 'operations_manager', 'logistics_officer']);
+      allow update: if isAnyRole(['super_admin', 'admin', 'operations_manager', 'logistics_officer']);
+      allow delete: if isAnyRole(['super_admin', 'admin', 'operations_manager']);
+    }
+
+    // Public-safe tracking projections (written by Cloud Functions only)
+    match /public_tracking/{trackingNumber} {
+      allow read: if true;
+      allow write: if false;
+    }
+
+    // Customers (PII protected)
+    match /customers/{customerId} {
+      allow read: if isStaff() || isAnyRole(['viewer']) || isCustomerOwner(customerId);
+      allow create, update: if isAnyRole(['super_admin', 'admin', 'operations_manager', 'customer_support']);
+      allow delete: if isAnyRole(['super_admin', 'admin']);
+    }
+
+    // Invoices & Payments
+    match /invoices/{invoiceId} {
+      allow read: if isAnyRole(['super_admin', 'admin', 'operations_manager', 'finance_officer', 'customer_support', 'viewer']) || isCustomerOwner(resource.data.customerId);
+      allow create, update: if isAnyRole(['super_admin', 'admin', 'finance_officer']);
+      allow delete: if false;
+    }
+
+    match /payments/{paymentId} {
+      allow read: if isAnyRole(['super_admin', 'admin', 'finance_officer', 'viewer']);
+      allow create: if isAnyRole(['super_admin', 'admin', 'finance_officer']);
+      allow update, delete: if false;
+    }
+
+    // Warehouses, Containers, Fleet
+    match /warehouses/{id} {
+      allow read: if isStaff() || isAnyRole(['viewer']);
+      allow write: if isAnyRole(['super_admin', 'admin', 'operations_manager', 'warehouse_manager']);
+    }
+
+    match /containers/{id} {
+      allow read: if isStaff() || isAnyRole(['viewer']);
+      allow write: if isAnyRole(['super_admin', 'admin', 'operations_manager', 'logistics_officer', 'warehouse_manager']);
+    }
+
+    match /drivers/{id} {
+      allow read: if isAnyRole(['super_admin', 'admin', 'fleet_manager']);
+      allow write: if isAnyRole(['super_admin', 'admin', 'fleet_manager']);
+    }
+
+    // Append-only Audit Logs
+    match /audit_logs/{logId} {
+      allow read: if isAnyRole(['super_admin', 'admin', 'operations_manager', 'finance_officer']);
+      allow create: if isSignedIn();
+      allow update, delete: if false;
+    }
+
+    // System Settings
+    match /settings/{settingId} {
+      allow read: if isSignedIn();
+      allow write: if isAnyRole(['super_admin', 'admin']);
+    }
+  }
+}

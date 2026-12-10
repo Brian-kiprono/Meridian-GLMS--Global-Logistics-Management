@@ -1,0 +1,2468 @@
+# PROJECT: GLOBAL LOGISTICS MANAGEMENT PLATFORM
+## An Enterprise-Grade, Full-Stack-Ready Freight, Shipping, Cargo, and Supply Chain Management System
+
+### THE MISSION
+
+You are not simply building a website or an attractive administrative dashboard.
+
+You are building a complete, realistic, professional Global Logistics Management System (GLMS), designed to function as a modern digital operations platform for a serious international logistics, shipping, freight forwarding, cargo transportation, and supply chain management company.
+
+This application should feel like a genuine commercial logistics management product that a real company could use to manage its operations.
+
+It must be an exceptionally polished, reliable, secure, maintainable, lightweight, responsive, and production-ready application.
+
+I want you to operate as a complete world-class engineering and product team consisting of:
+
+- Principal software architect.
+- Senior frontend engineer.
+- Senior backend engineer.
+- Full-stack TypeScript engineer.
+- Enterprise UI/UX designer.
+- Logistics and supply-chain systems analyst.
+- Database architect.
+- Cybersecurity engineer.
+- API integration engineer.
+- Data visualization specialist.
+- QA and automation engineer.
+- Performance optimization specialist.
+- DevOps and deployment engineer.
+
+Think carefully before implementing anything.
+
+Use your full reasoning and development capabilities. Take as much time as necessary to produce the most complete, accurate, polished, and professionally engineered result possible.
+
+Do not rush.
+
+Do not prioritize generating code quickly over generating code correctly.
+
+Do not stop at an attractive prototype.
+
+I want an actual working application with meaningful functionality, realistic workflows, properly structured data, working navigation, functional controls, persistent storage, and a well-prepared architecture for future backend integration.
+
+The finished application must be capable of running locally on my Windows computer through VS Code, being pushed directly to GitHub, and being deployed to Vercel or Netlify.
+
+I want the complete project, not a demonstration of what could eventually be built.
+
+---
+
+# 1. PRODUCT IDENTITY AND CREATIVE DIRECTION
+
+Create a completely original global logistics software brand.
+
+Do not use the Maersk name, logo, branding, proprietary graphics, or copied interface designs.
+
+Use Maersk only as inspiration for understanding the sophistication, operational depth, and professionalism expected of a major logistics company.
+
+Create an original brand identity.
+
+Choose a suitable product name, logo concept, typography, color palette, interface language, and visual direction.
+
+The product should communicate:
+
+- Global operations.
+- Reliability.
+- Precision.
+- Efficiency.
+- Transparency.
+- Security.
+- Professionalism.
+- Operational intelligence.
+- International connectivity.
+
+### Visual direction
+
+I want an exceptionally polished enterprise interface.
+
+Use a modern, premium, sophisticated design language.
+
+Recommended characteristics:
+
+- Beautifully structured dashboards.
+- Excellent information hierarchy.
+- Elegant navigation.
+- Clean typography.
+- Carefully selected colors.
+- Subtle borders.
+- Sophisticated cards.
+- Well-designed tables.
+- Beautiful data visualizations.
+- Professional maps.
+- Consistent spacing.
+- Refined interaction feedback.
+- Excellent empty states.
+- Carefully designed dialogs and drawers.
+- Beautiful loading states.
+- Consistent iconography.
+
+Avoid unnecessary visual decoration.
+
+Avoid excessive gradients, unnecessary glassmorphism, excessive shadows, oversized cards, and distracting animations.
+
+Do not make the application look like a generic AI-generated admin template.
+
+It should look like a real commercial enterprise software product.
+
+Use a light professional interface as the primary theme, with a carefully designed optional dark theme.
+
+Suggested color direction:
+
+- Deep navy for important navigation and primary elements.
+- White and sophisticated neutral backgrounds.
+- Carefully selected blue accents.
+- Muted slate for secondary text.
+- Green for successful operations.
+- Amber for warnings.
+- Red for critical problems.
+- Consistent status colors.
+
+Define the complete design system using CSS variables.
+
+Do not scatter colors, spacing values, and typography settings throughout the code.
+
+Create reusable design tokens.
+
+Every interface element must follow the same design system.
+
+---
+
+# 2. THE APPLICATION'S CORE PURPOSE
+
+The application should provide a centralized place to manage and monitor logistics operations.
+
+The system should support the complete logistics workflow, from shipment creation to cargo transportation, tracking, delivery, documentation, and reporting.
+
+The main functional areas should include:
+
+1. Executive dashboard.
+2. Shipment management.
+3. Real-time shipment tracking architecture.
+4. Freight management.
+5. Cargo management.
+6. Route and transportation management.
+7. Container management.
+8. Fleet and carrier management.
+9. Warehouse management.
+10. Orders and bookings.
+11. Customer management.
+12. Delivery management.
+13. Documentation.
+14. Invoices and payment records.
+15. Analytics and reporting.
+16. Notifications and operational alerts.
+17. User management.
+18. Roles and permissions.
+19. System settings.
+20. Audit and activity history.
+
+Do not simply create navigation links for these modules.
+
+Implement their actual functionality.
+
+Where an external service is required, provide a working integration interface, a clearly identified demo mode, and a well-designed provider adapter.
+
+Never pretend an external integration is operational when it has not been configured.
+
+---
+
+# 3. APPLICATION ARCHITECTURE
+
+Use a professional application architecture.
+
+Recommended stack:
+
+### Frontend
+
+- React.
+- TypeScript.
+- Vite.
+- React Router.
+- Modern CSS or CSS Modules.
+- CSS variables.
+- Lucide React.
+- Recharts or another appropriate lightweight charting library.
+
+### Data and application state
+
+- TanStack Query where server-state management is needed.
+- Zustand only where shared client state genuinely benefits from it.
+- Zod for validation.
+- IndexedDB for persistent local application data.
+
+### Mapping
+
+- MapLibre GL JS.
+- GeoJSON.
+- A properly abstracted map provider.
+- Route visualization using geographic coordinates.
+
+### Backend readiness
+
+Preferred future integration:
+
+- Firebase Authentication.
+- Cloud Firestore.
+- Firebase Storage.
+- Firebase Cloud Functions where server-side operations are needed.
+
+You may recommend Supabase or another alternative if you can demonstrate a meaningful technical advantage, but do not introduce multiple competing backend systems unnecessarily.
+
+### Testing
+
+- Vitest.
+- React Testing Library.
+- Playwright.
+- ESLint.
+- Prettier.
+- TypeScript strict mode.
+
+Choose stable, compatible package versions.
+
+Do not install dependencies simply because they are popular.
+
+Use the smallest reasonable dependency set that achieves the required functionality.
+
+---
+
+# 4. EXECUTIVE DASHBOARD
+
+The dashboard is the main operational command center.
+
+It must immediately communicate the state of the logistics business.
+
+Create an exceptionally well-organized dashboard containing:
+
+### Key operational metrics
+
+- Total shipments.
+- Active shipments.
+- Shipments in transit.
+- Pending shipments.
+- Delivered shipments.
+- Delayed shipments.
+- Cancelled shipments.
+- Total cargo volume.
+- Active containers.
+- Available vehicles.
+- Active freight bookings.
+- Pending deliveries.
+
+Financial metrics, where implemented:
+
+- Total freight revenue.
+- Outstanding invoices.
+- Paid invoices.
+- Operational expenses.
+- Estimated shipping costs.
+
+Use meaningful data relationships.
+
+Do not display random numbers that do not correspond to actual records.
+
+### Charts and analytics
+
+Implement:
+
+- Shipment volume over time.
+- Delivery performance.
+- Shipment status distribution.
+- Freight activity.
+- Cargo volume trends.
+- Regional shipping activity.
+- Revenue trends, if financial records exist.
+- Delayed shipment analysis.
+
+Charts must update when relevant application data changes.
+
+Include appropriate time filters:
+
+- Today.
+- Last 7 days.
+- Last 30 days.
+- Last 90 days.
+- Custom date range.
+
+### Recent activity
+
+Display recent operational events.
+
+Examples:
+
+- Shipment created.
+- Cargo received.
+- Shipment dispatched.
+- Container loaded.
+- Vessel departed.
+- Shipment arrived.
+- Delivery assigned.
+- Delivery completed.
+- Invoice issued.
+
+Each activity should have a timestamp and relevant record reference.
+
+### Operational alerts
+
+Display meaningful alerts such as:
+
+- Delayed shipments.
+- Missing documentation.
+- Approaching delivery deadlines.
+- Container capacity issues.
+- Pending customs clearance.
+- Unassigned deliveries.
+- Expiring insurance or permits.
+
+Allow users to open the relevant record directly from an alert.
+
+Do not fabricate critical alerts. Generate them from actual application records and defined rules.
+
+---
+
+# 5. SHIPMENT MANAGEMENT
+
+This is one of the most important modules.
+
+Implement a complete shipment management system.
+
+Users must be able to:
+
+- Create shipments.
+- View shipments.
+- Edit shipments.
+- Delete or archive shipments according to permissions.
+- Search shipments.
+- Filter shipments.
+- Sort shipments.
+- View shipment details.
+- Change shipment status.
+- Assign carriers.
+- Assign routes.
+- Assign containers.
+- Attach documents.
+- View shipment history.
+- Export shipment information.
+
+### Shipment information
+
+Each shipment should support:
+
+- Unique shipment reference.
+- Shipment title or description.
+- Customer.
+- Sender.
+- Recipient.
+- Origin.
+- Destination.
+- Shipment type.
+- Transport mode.
+- Cargo description.
+- Cargo weight.
+- Cargo volume.
+- Number of packages.
+- Container reference, where applicable.
+- Carrier.
+- Tracking reference.
+- Creation date.
+- Expected departure.
+- Actual departure.
+- Expected arrival.
+- Actual arrival.
+- Shipping cost.
+- Currency.
+- Current status.
+- Priority.
+- Special handling instructions.
+
+Use proper validation.
+
+Generate unique references through a dedicated service.
+
+Never rely on manually typed identifiers.
+
+### Shipment statuses
+
+Implement a well-defined status lifecycle.
+
+Examples:
+
+- Draft.
+- Pending Confirmation.
+- Booked.
+- Received.
+- Processing.
+- Ready for Dispatch.
+- Dispatched.
+- In Transit.
+- At Port.
+- Customs Clearance.
+- Out for Delivery.
+- Delivered.
+- Delayed.
+- On Hold.
+- Cancelled.
+
+Make transitions logical.
+
+Do not allow arbitrary status changes that violate the workflow.
+
+Record status changes in shipment history.
+
+---
+
+# 6. SHIPMENT TRACKING
+
+Build an excellent shipment tracking experience.
+
+Users should be able to enter a tracking number and retrieve the relevant shipment.
+
+The tracking interface should show:
+
+- Tracking number.
+- Shipment reference.
+- Current status.
+- Origin.
+- Destination.
+- Shipment mode.
+- Estimated arrival.
+- Current location, when available.
+- Carrier information.
+- Delivery information.
+- Tracking event history.
+- Route visualization.
+
+### Tracking timeline
+
+Display a professional chronological timeline.
+
+Example:
+
+1. Shipment created.
+2. Cargo received.
+3. Documentation verified.
+4. Shipment dispatched.
+5. Departed origin.
+6. Arrived at transit location.
+7. Customs clearance.
+8. Arrived at destination.
+9. Out for delivery.
+10. Delivered.
+
+Not every shipment will have every event.
+
+Display only events that actually exist.
+
+### Public tracking page
+
+Create a dedicated tracking experience that can eventually be accessed without an internal user account.
+
+The public tracking interface must only reveal explicitly approved tracking information.
+
+Never expose:
+
+- Internal operational notes.
+- Customer private information.
+- Internal costs.
+- Staff details.
+- Confidential documents.
+- Internal system identifiers.
+
+Design the public tracking API as a separate, restricted interface for future backend implementation.
+
+In local demo mode, make it clear that tracking data is demonstration data.
+
+---
+
+# 7. FREIGHT MANAGEMENT
+
+Create a dedicated freight management module.
+
+Support:
+
+- Freight quotations.
+- Freight bookings.
+- Freight rates.
+- Freight carriers.
+- Freight methods.
+- Freight schedules.
+- Freight charges.
+- Freight documents.
+
+### Transport modes
+
+Include:
+
+- Ocean freight.
+- Air freight.
+- Road freight.
+- Rail freight.
+- Multimodal freight.
+
+### Freight booking workflow
+
+Users should be able to:
+
+1. Create a freight request.
+2. Select origin.
+3. Select destination.
+4. Choose transport mode.
+5. Specify cargo details.
+6. Select or assign a carrier.
+7. Review estimated costs.
+8. Confirm the booking.
+9. Generate a booking reference.
+10. Track the booking.
+
+Include booking statuses:
+
+- Draft.
+- Requested.
+- Quoted.
+- Confirmed.
+- Assigned.
+- In Progress.
+- Completed.
+- Cancelled.
+
+Support quotation records and configurable pricing rules.
+
+Do not invent live market freight rates.
+
+Use clearly labeled sample pricing in demo mode.
+
+---
+
+# 8. CARGO AND CONTAINER MANAGEMENT
+
+Create a complete cargo records module.
+
+Support:
+
+- Cargo registration.
+- Cargo classification.
+- Cargo description.
+- Weight.
+- Volume.
+- Quantity.
+- Packaging.
+- Handling requirements.
+- Hazard classification where applicable.
+- Storage location.
+- Associated shipment.
+- Cargo status.
+
+### Container management
+
+Implement:
+
+- Container registration.
+- Container number.
+- Container type.
+- Capacity.
+- Current utilization.
+- Assigned shipment.
+- Origin.
+- Destination.
+- Current location.
+- Availability.
+- Loading status.
+- Inspection status.
+
+Support common container categories:
+
+- 20-foot standard.
+- 40-foot standard.
+- 40-foot high cube.
+- Refrigerated.
+- Open top.
+- Flat rack.
+
+Use configurable capacity information.
+
+Display container utilization visually.
+
+Prevent assignments that exceed configured capacity.
+
+Do not treat container capacity as only a decorative percentage.
+
+Validate actual cargo weight and volume against available capacity where the necessary data exists.
+
+---
+
+# 9. GLOBAL ROUTES AND TRANSPORTATION VISUALIZATION
+
+This module should be one of the application's strongest visual features.
+
+Create a professional interactive global logistics map.
+
+The map should show:
+
+- Shipment origins.
+- Shipment destinations.
+- Current shipment locations when available.
+- Major logistics hubs.
+- Ports.
+- Airports.
+- Warehouses.
+- Distribution centers.
+- Transportation routes.
+- Selected shipment routes.
+
+Use MapLibre GL JS and geographic data.
+
+Use GeoJSON for route representations.
+
+### Route interactions
+
+Users should be able to:
+
+- Select a shipment.
+- View its route.
+- View its origin and destination.
+- Inspect relevant stops.
+- View shipment information.
+- Filter routes by transportation mode.
+- Filter routes by status.
+- Search locations.
+- Switch between map and list views.
+
+Use distinct but accessible route styling.
+
+Create a beautiful map legend.
+
+Provide zoom controls and sensible default positioning.
+
+### Route calculation
+
+Real road, sea, and air route calculations may require external providers.
+
+Do not invent precise route distances or estimated travel times.
+
+Build a route-provider abstraction.
+
+For the initial application, support clearly identified demonstration routes using stored geographic data.
+
+If a real routing provider or API is required, explain exactly what is needed and ask me before introducing a paid service or requiring credentials.
+
+### Mapping security and reliability
+
+Never expose private API keys.
+
+Never assume a free public map tile service can support unlimited production traffic.
+
+Make map styles, tile endpoints, and provider configuration replaceable through environment variables or configuration.
+
+Provide a graceful fallback if the map provider is unavailable.
+
+---
+
+# 10. WAREHOUSE MANAGEMENT
+
+Build a warehouse management module.
+
+Support:
+
+- Warehouse registration.
+- Warehouse locations.
+- Storage areas.
+- Inventory records.
+- Stock movements.
+- Receiving operations.
+- Dispatch operations.
+- Warehouse capacity.
+- Available storage.
+- Occupied storage.
+- Cargo assignments.
+
+Allow users to:
+
+- Create warehouses.
+- Edit warehouse details.
+- View warehouse information.
+- Assign cargo.
+- Record received cargo.
+- Record dispatched cargo.
+- View stock movements.
+- Search warehouse records.
+
+Create a visual representation of storage utilization.
+
+Prevent invalid inventory movements.
+
+Maintain movement history.
+
+---
+
+# 11. FLEET AND CARRIER MANAGEMENT
+
+Create a fleet management module.
+
+Support:
+
+- Vehicles.
+- Drivers.
+- Carriers.
+- Vehicle registration.
+- Vehicle type.
+- Capacity.
+- Availability.
+- Assigned shipments.
+- Maintenance records.
+- Insurance information.
+- Permit information.
+
+For carriers, include:
+
+- Carrier name.
+- Carrier reference.
+- Contact details.
+- Supported transport modes.
+- Service regions.
+- Assigned shipments.
+- Performance information.
+- Operational status.
+
+For drivers, include only necessary business information.
+
+Protect personal information using appropriate access restrictions.
+
+Do not display private staff information to unauthorized users.
+
+Do not pretend to have GPS vehicle tracking without an actual GPS integration.
+
+---
+
+# 12. DELIVERY MANAGEMENT
+
+Implement a delivery management module.
+
+Support:
+
+- Delivery creation.
+- Delivery assignments.
+- Driver assignment.
+- Vehicle assignment.
+- Delivery scheduling.
+- Delivery status.
+- Delivery location.
+- Delivery instructions.
+- Delivery confirmation.
+
+Statuses:
+
+- Pending.
+- Assigned.
+- Scheduled.
+- In Progress.
+- Completed.
+- Failed.
+- Rescheduled.
+- Cancelled.
+
+Where applicable, support:
+
+- Delivery confirmation.
+- Recipient acknowledgment.
+- Proof-of-delivery documents.
+- Delivery timestamps.
+- Failure reasons.
+
+Make delivery records traceable to their original shipments.
+
+---
+
+# 13. CUSTOMER MANAGEMENT
+
+Create a customer relationship module suitable for logistics operations.
+
+Support:
+
+- Individual customers.
+- Corporate customers.
+- Importers.
+- Exporters.
+- Business partners.
+
+Customer information should include:
+
+- Customer reference.
+- Organization or individual name.
+- Contact information.
+- Business address.
+- Country.
+- Customer type.
+- Account status.
+- Associated shipments.
+- Freight bookings.
+- Invoices.
+- Notes.
+
+Provide a customer profile page with a clear operational overview.
+
+Protect personal information.
+
+Use role-based access restrictions.
+
+Do not collect unnecessary sensitive information.
+
+---
+
+# 14. DOCUMENT MANAGEMENT
+
+Create a document management module.
+
+Support document categories such as:
+
+- Bill of Lading.
+- Air Waybill.
+- Commercial Invoice.
+- Packing List.
+- Customs Declaration.
+- Delivery Note.
+- Proof of Delivery.
+- Insurance Certificate.
+- Shipping Instructions.
+- Other supporting documents.
+
+Allow authorized users to:
+
+- Upload documents.
+- View document metadata.
+- Download documents.
+- Associate documents with shipments.
+- Associate documents with customers.
+- Associate documents with bookings.
+- Archive documents.
+
+### Storage architecture
+
+Use a storage abstraction.
+
+In local mode, support appropriate browser-local storage and file metadata management.
+
+When a cloud backend becomes available, support Firebase Storage through a dedicated adapter.
+
+Do not pretend that files saved in a browser are safely shared across multiple users.
+
+For production storage:
+
+- Restrict file types.
+- Validate actual file content where possible.
+- Set upload limits.
+- Use secure storage permissions.
+- Avoid publicly accessible private documents.
+- Use authenticated download access.
+- Prevent path traversal.
+- Use safe filenames.
+- Validate uploads on the server.
+- Scan files for malware when an appropriate production service is configured.
+
+Do not store sensitive documents in ordinary localStorage.
+
+---
+
+# 15. INVOICES AND FINANCIAL RECORDS
+
+Build a basic but functional financial records module.
+
+Support:
+
+- Invoice creation.
+- Invoice references.
+- Customer association.
+- Shipment association.
+- Freight charges.
+- Additional fees.
+- Taxes.
+- Discounts.
+- Currency.
+- Due dates.
+- Payment status.
+- Payment history.
+
+Invoice statuses:
+
+- Draft.
+- Issued.
+- Partially Paid.
+- Paid.
+- Overdue.
+- Cancelled.
+
+Calculate totals accurately.
+
+Use decimal-safe monetary calculations.
+
+Do not use floating-point arithmetic carelessly for financial values.
+
+Provide invoice detail views and print-friendly invoice layouts.
+
+Do not integrate real payment processing unless explicitly configured.
+
+Do not claim that an invoice has been paid unless a legitimate payment record or verified integration confirms it.
+
+---
+
+# 16. REPORTING AND ANALYTICS
+
+Build a proper reporting module.
+
+Include reports for:
+
+- Shipment performance.
+- Delivery performance.
+- Freight activity.
+- Cargo movement.
+- Container utilization.
+- Warehouse utilization.
+- Carrier performance.
+- Delayed shipments.
+- Customer activity.
+- Financial records.
+
+Support:
+
+- Date filters.
+- Status filters.
+- Transport-mode filters.
+- Location filters.
+- Customer filters.
+
+Provide useful visualizations.
+
+Allow export to CSV.
+
+Where PDF generation is implemented, create properly formatted professional documents.
+
+Reports must be based on actual stored records.
+
+Do not use hardcoded chart values.
+
+---
+
+# 17. NOTIFICATIONS AND OPERATIONAL ALERTS
+
+Build an application notification center.
+
+Support events such as:
+
+- New shipment.
+- Shipment status change.
+- Delayed shipment.
+- Booking confirmation.
+- Missing documents.
+- Delivery assignment.
+- Delivery completion.
+- Invoice due.
+- Invoice overdue.
+- Warehouse capacity warning.
+
+Implement:
+
+- Read/unread state.
+- Notification categories.
+- Timestamps.
+- Related record links.
+- Notification filtering.
+- Mark as read.
+- Mark all as read.
+- Notification preferences.
+
+In local mode, notifications can be generated from application events.
+
+Future email, SMS, push, or WhatsApp notifications must use properly secured backend integrations.
+
+Do not expose notification provider credentials.
+
+---
+
+# 18. AUTHENTICATION AND AUTHORIZATION
+
+Security is a top priority.
+
+Build the authentication architecture from the beginning.
+
+The application must support two operating modes.
+
+### MODE A: LOCAL DEMO MODE
+
+The application must work immediately without requiring:
+
+- Firebase credentials.
+- Supabase credentials.
+- API keys.
+- Backend URLs.
+- Payment credentials.
+- Email provider credentials.
+
+Use a clearly identified local demonstration environment.
+
+Create realistic demonstration users and sample data.
+
+Do not present demonstration authentication as secure production authentication.
+
+Clearly label the local environment as DEMO MODE.
+
+Provide a convenient way to explore the application's modules.
+
+Never use a hidden hardcoded administrator password.
+
+Never claim that local demo login provides production security.
+
+### MODE B: PRODUCTION AUTHENTICATION
+
+Prepare a real authentication adapter.
+
+Prefer Firebase Authentication for the initial future integration.
+
+Support:
+
+- Email and password.
+- Password reset.
+- Email verification.
+- Sign out.
+- Authentication state.
+- Protected routes.
+- Session management.
+- Appropriate authentication errors.
+
+Google authentication may be supported when configured.
+
+### Role-based access control
+
+Prepare a proper authorization system.
+
+Roles should include:
+
+- Super Administrator.
+- Administrator.
+- Operations Manager.
+- Logistics Officer.
+- Warehouse Manager.
+- Fleet Manager.
+- Finance Officer.
+- Customer Support.
+- Customer.
+- Read-only Viewer.
+
+Create a permission matrix.
+
+Permissions should be granular.
+
+Examples:
+
+- View shipments.
+- Create shipments.
+- Edit shipments.
+- Delete shipments.
+- View invoices.
+- Create invoices.
+- Manage customers.
+- Upload documents.
+- Manage users.
+- Manage system settings.
+
+Hiding a button is not security.
+
+Authorization must eventually be enforced by the backend and database rules.
+
+Do not rely on frontend role checks alone.
+
+Provide secure production integration instructions.
+
+---
+
+# 19. BACKEND AND DATABASE READINESS
+
+The application must be architected to support a real backend without requiring a complete rewrite.
+
+Use clear separation between:
+
+- UI.
+- Business logic.
+- Data models.
+- Repositories.
+- Storage.
+- Authentication.
+- External integrations.
+
+Create interfaces for the main services.
+
+For example:
+
+- ShipmentRepository.
+- CustomerRepository.
+- CargoRepository.
+- ContainerRepository.
+- WarehouseRepository.
+- FreightRepository.
+- InvoiceRepository.
+- UserRepository.
+- DocumentStorage.
+- AuthenticationService.
+- NotificationService.
+- TrackingProvider.
+- RoutingProvider.
+
+Do not let UI components communicate directly with database implementation details.
+
+### Local database
+
+Implement persistent local storage using IndexedDB.
+
+Use a suitable abstraction such as Dexie if appropriate.
+
+The application must preserve its records after:
+
+- Page refresh.
+- Browser restart.
+- Navigation.
+- Normal application reopening.
+
+Implement data initialization and migration strategies.
+
+Use unique IDs.
+
+Maintain relationships between entities.
+
+Avoid storing everything in one giant JSON object.
+
+### Future Firebase integration
+
+Prepare a separate Firebase implementation.
+
+Include:
+
+- Firebase initialization module.
+- Authentication adapter.
+- Firestore repository adapters.
+- Storage adapter.
+- Security rules.
+- Index configuration where appropriate.
+- Environment variable documentation.
+
+Do not require Firebase configuration to start local development.
+
+Do not silently switch between local and production data.
+
+The operating mode must be explicit.
+
+### Data integrity
+
+Implement:
+
+- Schema validation.
+- Referential integrity checks.
+- Consistent timestamps.
+- Unique identifiers.
+- Controlled deletion.
+- Appropriate archive behavior.
+- Data migrations.
+- Error handling.
+
+Make sure deleting a customer or shipment cannot accidentally destroy unrelated records.
+
+Use deliberate deletion policies.
+
+---
+
+# 20. SYNCHRONIZATION AND OFFLINE READINESS
+
+Design the architecture to support future offline-first operation.
+
+The application should work in local mode without internet connectivity after initial assets are available.
+
+Prepare:
+
+- Persistent local records.
+- Clear connection status.
+- Sync status architecture.
+- Pending changes architecture.
+- Conflict resolution strategy.
+- Retry handling.
+- Synchronization timestamps.
+
+Do not pretend that cloud synchronization works before a backend has been configured.
+
+Do not create an unreliable synchronization system merely to claim offline support.
+
+The architecture should make future synchronization straightforward and safe.
+
+---
+
+# 21. API AND THIRD-PARTY INTEGRATIONS
+
+Before implementing any external integration, determine whether it is actually necessary.
+
+I want you to make intelligent technical decisions.
+
+Potential integrations include:
+
+- Firebase.
+- Mapping providers.
+- Route calculation providers.
+- Shipping carrier APIs.
+- Freight rate APIs.
+- GPS tracking providers.
+- Email services.
+- SMS services.
+- Payment providers.
+- Customs or trade data services.
+
+Do not automatically integrate every service.
+
+Do not introduce unnecessary costs.
+
+Do not assume API credentials are available.
+
+If an API is genuinely necessary for a requested feature, explain:
+
+1. The exact API required.
+2. What functionality it enables.
+3. Whether it is free or paid.
+4. Whether an account is required.
+5. Which environment variables are needed.
+6. Whether there is a free alternative.
+7. What functionality can work without it.
+
+Ask me for approval or credentials before making an integration dependent on a paid service.
+
+Where possible, continue building the complete application using provider-independent interfaces and clearly labeled demonstration data.
+
+### API security
+
+Never put private API keys in frontend source code.
+
+Never commit credentials to GitHub.
+
+Never expose service account keys.
+
+Use server-side environment variables for private credentials.
+
+Public browser configuration must be distinguished from private secrets.
+
+---
+
+# 22. ABSOLUTELY NO UNNECESSARY HARDCODING
+
+This is a strict requirement.
+
+Do not hardcode operational information throughout components.
+
+Avoid hardcoding:
+
+- Shipment records.
+- Customer records.
+- Invoice values.
+- Carrier information.
+- User roles.
+- Tracking events.
+- Warehouse records.
+- Navigation permissions.
+- Business configuration.
+- API endpoints.
+- Sensitive credentials.
+- Environment-specific settings.
+- Currency assumptions.
+- Country lists.
+- Operational status logic.
+
+Use structured configuration and data models.
+
+Create centralized configuration files.
+
+Use environment variables where appropriate.
+
+Use database-backed records when the backend is configured.
+
+Use persistent local records when running locally.
+
+Use seeded demo data only as an intentional, clearly identified demonstration dataset.
+
+Do not confuse sample data with production data.
+
+Avoid magic numbers.
+
+Create named constants for important configuration values.
+
+Keep business rules in dedicated services rather than scattering them throughout the interface.
+
+The result must be configurable and maintainable.
+
+---
+
+# 23. SECURITY — NON-NEGOTIABLE
+
+Treat security as a fundamental requirement, not a feature to add later.
+
+Conduct a security-oriented design review before implementation.
+
+Consider the OWASP Top 10 and relevant OWASP application security guidance.
+
+Implement appropriate safeguards.
+
+### Application security
+
+- Strict TypeScript.
+- Input validation.
+- Output encoding.
+- Safe rendering.
+- Protection against XSS.
+- Safe URL handling.
+- Secure routing.
+- Proper error handling.
+- Dependency auditing.
+- No exposed credentials.
+- No unnecessary third-party scripts.
+- No unsafe dynamic code execution.
+- No unnecessary browser permissions.
+
+### Authentication security
+
+- Proper identity provider integration.
+- Secure session handling.
+- Password reset through trusted providers.
+- Email verification where appropriate.
+- Protected routes.
+- Server-side authorization.
+- No plaintext passwords.
+- No hardcoded credentials.
+
+### Database security
+
+For production:
+
+- Enforce access rules.
+- Restrict customer records.
+- Protect private documents.
+- Enforce role-based permissions.
+- Validate writes.
+- Prevent unauthorized record modification.
+- Apply least-privilege access.
+
+For Firebase, write appropriate Firestore and Storage security rules.
+
+Do not use permissive production rules such as unrestricted read/write access.
+
+### File security
+
+- Restrict file types.
+- Validate uploads.
+- Apply size limits.
+- Restrict downloads.
+- Protect private files.
+- Prevent malicious file execution.
+- Never trust filenames supplied by users.
+
+### Application infrastructure
+
+Prepare appropriate security headers:
+
+- Content-Security-Policy.
+- Strict-Transport-Security.
+- X-Content-Type-Options.
+- Referrer-Policy.
+- Permissions-Policy.
+
+Use HTTPS.
+
+Configure headers correctly for Vercel and Netlify.
+
+Do not introduce insecure wildcard policies simply to make deployment work.
+
+### Privacy
+
+Collect only necessary information.
+
+Do not expose internal customer details on public tracking pages.
+
+Do not log passwords, tokens, secrets, or confidential documents.
+
+Use privacy-conscious analytics if analytics are introduced.
+
+Document the application's data handling.
+
+---
+
+# 24. PERFORMANCE AND LIGHTWEIGHT ENGINEERING
+
+The application must be extremely lightweight relative to its functionality.
+
+Do not build an unnecessarily large frontend bundle.
+
+Do not install dozens of libraries when a smaller implementation is sufficient.
+
+Prioritize actual application performance.
+
+### Loading
+
+- Fast initial rendering.
+- Efficient route loading.
+- Lazy-load large modules.
+- Split code by feature.
+- Optimize images.
+- Use appropriate caching.
+- Avoid unnecessary network requests.
+- Avoid blocking rendering.
+- Load expensive charts only when needed.
+
+### Runtime
+
+- Avoid unnecessary React re-renders.
+- Use memoization only where beneficial.
+- Avoid duplicated data requests.
+- Avoid memory leaks.
+- Clean up event listeners.
+- Clean up subscriptions.
+- Avoid unnecessary polling.
+- Use pagination for large tables.
+- Use efficient search and filtering.
+- Virtualize genuinely large data tables where appropriate.
+
+### Assets
+
+- Use SVG icons.
+- Optimize images.
+- Prefer WebP or AVIF.
+- Avoid unnecessary large backgrounds.
+- Avoid oversized fonts.
+- Load only required font weights.
+
+### Map performance
+
+Maps can be expensive.
+
+Load maps when required.
+
+Avoid rendering hundreds of unnecessary markers.
+
+Use clustering for large datasets.
+
+Use efficient GeoJSON sources.
+
+Do not keep unnecessary maps mounted.
+
+### Performance targets
+
+Aim for:
+
+- Excellent Core Web Vitals.
+- Fast perceived loading.
+- Responsive interactions.
+- Efficient memory usage.
+- Smooth table scrolling.
+- Fast filtering and searching.
+- Stable chart rendering.
+- Good performance on ordinary laptops and mobile devices.
+
+Use Lighthouse and browser profiling.
+
+Do not claim perfect performance without measuring it.
+
+---
+
+# 25. PROFESSIONAL USER EXPERIENCE
+
+Every part of the application must be considered.
+
+Implement:
+
+### Global navigation
+
+A well-organized sidebar with logical groups.
+
+Possible navigation:
+
+OVERVIEW
+- Dashboard.
+
+OPERATIONS
+- Shipments.
+- Tracking.
+- Freight.
+- Cargo.
+- Containers.
+- Deliveries.
+
+RESOURCES
+- Warehouses.
+- Fleet.
+- Carriers.
+- Customers.
+
+FINANCE
+- Invoices.
+- Payments.
+- Reports.
+
+ADMINISTRATION
+- Users.
+- Notifications.
+- Audit Logs.
+- Settings.
+
+Provide:
+
+- Collapsible sidebar.
+- Active navigation state.
+- Breadcrumbs.
+- Page titles.
+- Contextual actions.
+- Responsive mobile navigation.
+
+### Tables
+
+All important data tables must support:
+
+- Search.
+- Sorting.
+- Filtering.
+- Pagination.
+- Row actions.
+- Column organization where appropriate.
+- Empty states.
+- Loading states.
+- Error states.
+- Responsive behavior.
+
+Avoid displaying too many columns on mobile.
+
+### Forms
+
+Forms must have:
+
+- Proper labels.
+- Validation.
+- Helpful error messages.
+- Required field indicators.
+- Logical field grouping.
+- Loading states.
+- Save confirmation.
+- Cancel behavior.
+- Unsaved-change protection where appropriate.
+
+### Feedback
+
+Provide clear feedback for all operations.
+
+Use appropriate:
+
+- Toast notifications.
+- Confirmation dialogs.
+- Success messages.
+- Error messages.
+- Loading indicators.
+- Skeleton screens.
+- Empty states.
+
+Never make an action appear successful when it has failed.
+
+### Search
+
+Implement useful global search.
+
+Where possible, search across:
+
+- Shipments.
+- Tracking numbers.
+- Customers.
+- Containers.
+- Bookings.
+- Invoices.
+- Warehouses.
+
+Results must be relevant and lead to the correct record.
+
+---
+
+# 26. RESPONSIVE DESIGN
+
+The application must work properly on:
+
+- Large desktop screens.
+- Standard desktop screens.
+- Laptops.
+- Tablets.
+- Smartphones.
+
+Do not simply scale down desktop layouts.
+
+Design appropriate responsive behavior.
+
+Desktop should provide the full operational dashboard.
+
+Tablet should preserve usability while reorganizing tables, navigation, and panels.
+
+Mobile should provide a carefully simplified but complete interface.
+
+Test narrow screen widths.
+
+Ensure:
+
+- No horizontal overflow.
+- No overlapping elements.
+- No unreadable tables.
+- No broken dialogs.
+- No inaccessible buttons.
+- No clipped forms.
+- No navigation problems.
+
+Every important function should remain accessible on mobile.
+
+---
+
+# 27. ACCESSIBILITY
+
+Follow WCAG 2.2 AA principles wherever applicable.
+
+Implement:
+
+- Semantic HTML.
+- Keyboard navigation.
+- Visible focus indicators.
+- Appropriate contrast.
+- Accessible forms.
+- Screen-reader labels.
+- Accessible dialogs.
+- Proper heading structure.
+- Meaningful status indicators.
+- Accessible charts where possible.
+- Reduced-motion support.
+
+Do not communicate statuses through color alone.
+
+Provide textual status labels and appropriate icons.
+
+---
+
+# 28. INTERNATIONALIZATION AND GLOBAL LOGISTICS
+
+This is a GLOBAL logistics platform.
+
+Do not design it as though every user operates in one country.
+
+Prepare the application for international usage.
+
+Support:
+
+- International country selection.
+- Country codes.
+- International phone formatting.
+- Time zones.
+- Date formatting.
+- Currency selection.
+- Multiple currencies.
+- Units of measurement.
+- International addresses.
+- Multiple languages in the future.
+
+Use ISO country codes where appropriate.
+
+Use ISO currency codes.
+
+Store timestamps in a consistent standard such as UTC and display them according to the user's selected time zone.
+
+Never assume every shipment uses USD.
+
+Never assume every company uses kilograms or kilometers.
+
+Support configurable units.
+
+Do not perform currency conversion using invented exchange rates.
+
+If live exchange rates are needed, create an exchange-rate provider interface.
+
+For the initial version, allow currency selection and accurate recording of currency amounts without pretending that live conversion exists.
+
+---
+
+# 29. DATA VALIDATION AND BUSINESS LOGIC
+
+Implement actual business rules.
+
+Examples:
+
+- Shipment references must be unique.
+- A shipment must have valid origin and destination information.
+- Delivered shipments must have an appropriate completion record.
+- Cancelled shipments must not continue through normal operational transitions.
+- Container assignments must respect capacity.
+- Freight bookings must have valid booking details.
+- Invoice totals must calculate correctly.
+- Payment records must not exceed valid outstanding amounts.
+- Warehouse dispatch must not create negative inventory.
+- Delivery records must reference valid shipments.
+- Document associations must reference valid entities.
+- Dates must be logically consistent.
+
+Create reusable validation services.
+
+Do not duplicate business rules in multiple components.
+
+Use explicit domain types.
+
+Use proper decimal-safe calculations for monetary values.
+
+Keep business logic testable.
+
+---
+
+# 30. AUDIT LOGGING
+
+Create an audit history architecture.
+
+Record important actions:
+
+- Shipment creation.
+- Shipment updates.
+- Status changes.
+- Shipment cancellation.
+- Customer updates.
+- Container assignments.
+- Invoice changes.
+- Payment records.
+- Document uploads.
+- User management actions.
+- Permission changes.
+
+Each audit event should contain:
+
+- Event identifier.
+- Action.
+- Entity type.
+- Entity reference.
+- Timestamp.
+- Actor reference, when available.
+- Relevant change information.
+
+Do not expose sensitive information in audit records.
+
+Audit logs should be append-only in production.
+
+Never rely on the browser as the trusted source of production audit records.
+
+---
+
+# 31. DATA IMPORT AND EXPORT
+
+Provide practical data management features.
+
+Implement CSV export for appropriate modules.
+
+Where appropriate, support CSV imports with:
+
+- File validation.
+- Column mapping.
+- Preview.
+- Duplicate detection.
+- Validation errors.
+- Import summary.
+- Safe confirmation.
+
+Do not import arbitrary data without validation.
+
+Provide clear error reporting.
+
+For exports, use actual records and the user's current filters where appropriate.
+
+Protect confidential information based on permissions.
+
+---
+
+# 32. SETTINGS AND CONFIGURATION
+
+Create a comprehensive settings module.
+
+Include:
+
+- Company profile.
+- Branding.
+- Default currency.
+- Time zone.
+- Measurement units.
+- Shipment reference configuration.
+- Notification preferences.
+- Theme preferences.
+- User preferences.
+- Operational settings.
+- Integration configuration status.
+
+Do not place sensitive API credentials in ordinary application settings.
+
+Use appropriate secure configuration mechanisms.
+
+---
+
+# 33. CODE QUALITY AND ARCHITECTURE
+
+Write exceptionally clean, pure, professional code.
+
+By pure code, I mean:
+
+- No unnecessary visual builder dependencies.
+- No generated-code mess.
+- No enormous components.
+- No duplicated implementations.
+- No unnecessary abstraction.
+- No unexplained magic numbers.
+- No excessive any types.
+- No ignored TypeScript errors.
+- No disabled linting to hide problems.
+- No dead code.
+- No unused dependencies.
+- No fake API implementations presented as production integrations.
+
+Use:
+
+- Clear naming.
+- Small focused components.
+- Reusable services.
+- Typed data models.
+- Explicit interfaces.
+- Separation of concerns.
+- Consistent error handling.
+- Predictable data flow.
+- Maintainable CSS.
+- Proper dependency boundaries.
+
+Use the simplest reliable architecture that can support future growth.
+
+Do not overengineer.
+
+Do not underengineer.
+
+---
+
+# 34. RECOMMENDED FILE AND FOLDER STRUCTURE
+
+Use a clean, practical project structure.
+
+Keep the number of files reasonable without putting unrelated responsibilities together.
+
+An example:
+
+global-logistics-platform/
+│
+├── public/
+│   ├── favicon.svg
+│   ├── robots.txt
+│   └── assets/
+│
+├── src/
+│   ├── app/
+│   │   ├── App.tsx
+│   │   ├── router.tsx
+│   │   └── providers/
+│   │
+│   ├── components/
+│   │   ├── ui/
+│   │   ├── layout/
+│   │   ├── tables/
+│   │   ├── forms/
+│   │   └── feedback/
+│   │
+│   ├── features/
+│   │   ├── dashboard/
+│   │   ├── shipments/
+│   │   ├── tracking/
+│   │   ├── freight/
+│   │   ├── cargo/
+│   │   ├── containers/
+│   │   ├── routes/
+│   │   ├── warehouses/
+│   │   ├── fleet/
+│   │   ├── carriers/
+│   │   ├── deliveries/
+│   │   ├── customers/
+│   │   ├── documents/
+│   │   ├── finance/
+│   │   ├── reports/
+│   │   ├── notifications/
+│   │   ├── users/
+│   │   └── settings/
+│   │
+│   ├── services/
+│   │   ├── repositories/
+│   │   ├── storage/
+│   │   ├── auth/
+│   │   ├── integrations/
+│   │   └── validation/
+│   │
+│   ├── infrastructure/
+│   │   ├── local/
+│   │   ├── firebase/
+│   │   └── providers/
+│   │
+│   ├── data/
+│   │   └── seed/
+│   │
+│   ├── hooks/
+│   ├── stores/
+│   ├── config/
+│   ├── types/
+│   ├── utils/
+│   └── styles/
+│
+├── tests/
+│   ├── unit/
+│   ├── integration/
+│   └── e2e/
+│
+├── .env.example
+├── .gitignore
+├── README.md
+├── LICENSE
+├── package.json
+├── tsconfig.json
+├── vite.config.ts
+├── eslint.config.js
+└── index.html
+
+You may adjust the architecture if a better structure is justified.
+
+Do not create empty folders merely to make the structure look impressive.
+
+Every created file must have a meaningful purpose.
+
+If Firebase configuration is unavailable, the application must still run in local mode.
+
+---
+
+# 35. WINDOWS, VS CODE, AND LOCAL DEVELOPMENT
+
+I use Windows and VS Code.
+
+Make the project extremely straightforward to install and run.
+
+Assume I am working on a normal Windows computer.
+
+Provide Windows-compatible commands.
+
+The README must explain:
+
+1. Prerequisites.
+2. Installing Node.js.
+3. Opening the project in VS Code.
+4. Installing dependencies.
+5. Configuring environment variables.
+6. Starting the development server.
+7. Running tests.
+8. Creating a production build.
+9. Previewing the production build.
+10. Troubleshooting common errors.
+
+The application should ideally start using:
+
+npm install
+
+npm run dev
+
+It must not require me to configure a database or API key simply to see and use the initial local application.
+
+Provide useful scripts such as:
+
+- dev
+- build
+- preview
+- lint
+- typecheck
+- test
+- test:e2e
+
+Use npm consistently unless there is a compelling reason otherwise.
+
+Do not assume I am using Linux or Ubuntu.
+
+Avoid platform-specific shell scripts unless Windows equivalents are also provided.
+
+---
+
+# 36. GITHUB READINESS
+
+The entire project must be ready to push directly to GitHub.
+
+Include:
+
+- Complete source code.
+- README.md.
+- .gitignore.
+- LICENSE.
+- .env.example.
+- Clear installation instructions.
+- Clear architecture documentation.
+- Setup instructions.
+- Feature documentation.
+- Testing instructions.
+- Deployment instructions.
+
+Never include:
+
+- node_modules.
+- Build artifacts unnecessarily.
+- .env files.
+- API secrets.
+- Private service account files.
+- Personal credentials.
+- Local database files containing sensitive data.
+
+Make sure the repository can be cloned onto another computer and set up using the README.
+
+Use an appropriate license, and clearly document any third-party assets and their licenses.
+
+---
+
+# 37. VERCEL AND NETLIFY DEPLOYMENT
+
+Prepare the project for both platforms.
+
+### Vercel
+
+Configure:
+
+- Correct build command.
+- Output directory.
+- SPA routing.
+- Environment variables.
+- Appropriate security headers.
+- Asset caching.
+- Production behavior.
+
+### Netlify
+
+Configure:
+
+- Build command.
+- Publish directory.
+- SPA redirects.
+- Environment variables.
+- Security headers.
+- Asset caching.
+
+Include the appropriate configuration files.
+
+Do not require unnecessary server infrastructure for the local demo version.
+
+If production functionality requires Firebase, server functions, or another backend, explain the required deployment configuration.
+
+Test the production build locally.
+
+Ensure that refreshing a nested route does not cause a 404.
+
+Ensure that static assets load correctly.
+
+Do not claim that a deployment has been completed unless it actually has.
+
+---
+
+# 38. TESTING AND ERROR ELIMINATION
+
+You must thoroughly test the actual application.
+
+Do not just inspect the code and assume it works.
+
+Perform the following:
+
+### Code checks
+
+- TypeScript compilation.
+- ESLint.
+- Dependency checks.
+- Production build.
+- Unit tests.
+
+### Functional checks
+
+Test:
+
+- Navigation.
+- Dashboard.
+- Shipment creation.
+- Shipment editing.
+- Shipment deletion or archiving.
+- Shipment tracking.
+- Freight booking.
+- Cargo management.
+- Container assignment.
+- Warehouse operations.
+- Customer records.
+- Delivery management.
+- Invoice calculations.
+- Notifications.
+- Search.
+- Filters.
+- Sorting.
+- Pagination.
+- CSV export.
+- Document handling.
+- Settings.
+- Persistent storage.
+
+### Data checks
+
+Verify:
+
+- Data persists after refresh.
+- Relationships are correct.
+- Invalid records are rejected.
+- Unique identifiers work.
+- Business rules work.
+- Status transitions work.
+- Monetary calculations are accurate.
+
+### UI checks
+
+Test:
+
+- Desktop.
+- Laptop.
+- Tablet.
+- Mobile.
+- Empty states.
+- Loading states.
+- Error states.
+- Long text.
+- Large datasets.
+- Dialogs.
+- Forms.
+- Navigation.
+
+### Security checks
+
+Inspect:
+
+- Exposed secrets.
+- Unsafe rendering.
+- Input validation.
+- Permissions.
+- External URLs.
+- File handling.
+- Environment configuration.
+- Dependency vulnerabilities.
+
+Fix all errors discovered.
+
+Do not suppress errors just to obtain a successful build.
+
+Do not disable tests to make the project appear complete.
+
+If something cannot be tested because a required external service is unavailable, clearly document that limitation.
+
+---
+
+# 39. README — EXTREMELY DETAILED
+
+Create a genuinely professional README.md.
+
+It must not be a short generic README.
+
+Include:
+
+1. Project name.
+2. Project overview.
+3. Product vision.
+4. Main features.
+5. Technology stack.
+6. Screenshots section with clear instructions for adding real screenshots.
+7. Application architecture.
+8. Folder structure.
+9. Installation requirements.
+10. Windows installation instructions.
+11. VS Code setup.
+12. Environment variable documentation.
+13. Local demo mode.
+14. Sample data instructions.
+15. Database architecture.
+16. Firebase integration instructions.
+17. Authentication setup.
+18. Storage configuration.
+19. Security rules.
+20. API integration instructions.
+21. Testing commands.
+22. Production build instructions.
+23. Vercel deployment.
+24. Netlify deployment.
+25. GitHub setup.
+26. Security considerations.
+27. Known limitations.
+28. Future improvements.
+29. Troubleshooting.
+30. License.
+
+Document every environment variable.
+
+For each one, explain:
+
+- What it does.
+- Whether it is required.
+- Whether it is public or private.
+- Where to obtain it.
+- How to configure it.
+
+Never place real credentials in the README.
+
+The README must describe the actual implemented application, not imagined future features.
+
+---
+
+# 40. DEVELOPMENT EXECUTION — BUILD THE COMPLETE APPLICATION IN ONE TASK
+
+This instruction is particularly important.
+
+I do NOT want you to stop after creating a project proposal, wireframe, landing page, dashboard screenshot, or basic application shell.
+
+I want you to complete the actual application in this single development task.
+
+You should plan the implementation internally, divide the work into logical development stages, and execute those stages continuously.
+
+Do not ask for approval between phases.
+
+Do not wait for me after producing the architecture.
+
+Do not replace implementation with explanations.
+
+Do not produce only a roadmap.
+
+Do not generate a collection of disconnected example components.
+
+Actually create and connect the entire project.
+
+Follow this implementation sequence internally:
+
+STAGE 1: Product architecture and technical decisions.
+
+STAGE 2: Project initialization and dependency configuration.
+
+STAGE 3: Design system and application shell.
+
+STAGE 4: Local database and persistence.
+
+STAGE 5: Core domain models and validation.
+
+STAGE 6: Dashboard and analytics.
+
+STAGE 7: Shipment management and tracking.
+
+STAGE 8: Freight, cargo, containers, and routes.
+
+STAGE 9: Warehouse, fleet, carriers, and deliveries.
+
+STAGE 10: Customers, documents, and finance.
+
+STAGE 11: Notifications, settings, and administration.
+
+STAGE 12: Authentication and backend integration architecture.
+
+STAGE 13: Security and authorization preparation.
+
+STAGE 14: Responsive design and accessibility.
+
+STAGE 15: Performance optimization.
+
+STAGE 16: Automated and manual testing.
+
+STAGE 17: README and deployment configuration.
+
+STAGE 18: Final quality assurance and production build.
+
+Complete all stages as far as the available environment permits.
+
+You must not sacrifice essential functionality just because the project is large.
+
+If the environment has limitations, prioritize a complete, coherent, working application and document the limitations honestly.
+
+---
+
+# 41. IMPORTANT RULES ABOUT IMPLEMENTATION
+
+Follow these rules throughout the task.
+
+**RULE 1 — Complete implementation**
+
+Build the actual application, not just its appearance.
+
+**RULE 2 — Functional controls**
+
+Every visible button, dropdown, form, tab, navigation item, filter, search field, and interactive control must work.
+
+Never create decorative controls that do nothing.
+
+**RULE 3 — No fake integrations**
+
+Do not pretend that live GPS tracking, live freight rates, actual carrier connections, payment processing, or cloud synchronization are operational without the necessary services.
+
+Use an honest demonstration mode and provider adapters.
+
+**RULE 4 — No unnecessary hardcoding**
+
+Use configuration, repositories, models, and persistent data.
+
+**RULE 5 — No exposed secrets**
+
+Never expose anything that should remain private.
+
+**RULE 6 — Local operation**
+
+The project must start locally without requiring unavailable external services.
+
+**RULE 7 — Backend readiness**
+
+Prepare the architecture so that Firebase Authentication, Firestore, and Storage can be connected without rewriting the application.
+
+**RULE 8 — Clean code**
+
+Use maintainable, readable, strictly typed code.
+
+**RULE 9 — Performance**
+
+Do not make the application unnecessarily heavy.
+
+**RULE 10 — Security**
+
+Do not sacrifice security to make something easier to implement.
+
+**RULE 11 — Preserve existing work**
+
+If working in an existing project, inspect its files before changing anything. Do not overwrite functioning code carelessly.
+
+**RULE 12 — Honest verification**
+
+Never say a feature works unless it has been implemented and appropriately tested.
+
+**RULE 13 — Professional documentation**
+
+Document actual implementation decisions.
+
+**RULE 14 — Intelligent decisions**
+
+Where I have not specified something, choose the best practical solution based on reliability, cost, maintainability, security, and performance.
+
+**RULE 15 — API clarification**
+
+If you genuinely need an API or external credentials, tell me exactly what is required and why. Do not unnecessarily block the entire application when a local alternative is possible.
+
+---
+
+# 42. FINAL ACCEPTANCE CRITERIA
+
+The application is not considered complete until the following are satisfied.
+
+### Product
+
+- A coherent, original logistics platform.
+- Professional enterprise design.
+- Complete navigation.
+- All major modules implemented.
+- Realistic operational workflows.
+
+### Functionality
+
+- Working shipment management.
+- Working tracking experience.
+- Working freight management.
+- Working cargo records.
+- Working container management.
+- Working route visualization.
+- Working warehouse operations.
+- Working fleet and carrier records.
+- Working delivery management.
+- Working customer management.
+- Working document management.
+- Working invoice records.
+- Working analytics.
+- Working notifications.
+- Working settings.
+
+### Data
+
+- Structured data models.
+- Persistent local storage.
+- Data validation.
+- Correct relationships.
+- Seeded demonstration records.
+- No misleading fake production records.
+
+### Security
+
+- No exposed private credentials.
+- Proper validation.
+- Secure architecture.
+- Permission-aware application.
+- Protected document architecture.
+- Safe environment configuration.
+- Appropriate security headers.
+- Documented backend security rules.
+
+### Engineering
+
+- Clean TypeScript.
+- Maintainable components.
+- Separation of concerns.
+- Minimal unnecessary dependencies.
+- No avoidable performance bottlenecks.
+- No known critical errors.
+
+### Compatibility
+
+- Runs in VS Code.
+- Runs on Windows.
+- Works locally.
+- Can be pushed to GitHub.
+- Production build succeeds.
+- Prepared for Vercel.
+- Prepared for Netlify.
+- Responsive across screen sizes.
+
+### Documentation
+
+- Complete README.
+- .gitignore.
+- .env.example.
+- LICENSE.
+- Installation instructions.
+- Testing instructions.
+- Deployment instructions.
+- Backend integration documentation.
+
+---
+
+# 43. YOUR FINAL OBJECTIVE
+
+I want you to build a product that genuinely looks and behaves like a professional logistics management system.
+
+Imagine a logistics company using this application to monitor hundreds or thousands of shipments, manage cargo, organize transportation, coordinate warehouses, work with carriers, track deliveries, manage customers, and monitor business operations.
+
+The interface should make these complicated activities feel organized, understandable, and efficient.
+
+The application should have the quality of a serious commercial SaaS product.
+
+It should not feel like a student assignment.
+
+It should not feel like a basic CRUD dashboard.
+
+It should not feel like an unfinished template.
+
+It should not look impressive only in screenshots.
+
+It must be genuinely usable.
+
+Use your strongest engineering judgment.
+
+Take the time required to think through the architecture, implementation, business logic, interface, and testing.
+
+I would rather have a carefully engineered, lightweight, complete application than a huge collection of poorly connected features.
+
+Make it original.
+
+Make it beautiful.
+
+Make it secure.
+
+Make it fast.
+
+Make it maintainable.
+
+Make it reliable.
+
+Make it deployable.
+
+Make it work.
+
+**START BUILDING THE COMPLETE APPLICATION NOW. DO NOT STOP AT THE PLANNING STAGE.**
